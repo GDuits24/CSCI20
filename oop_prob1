@@ -1,0 +1,36 @@
+#include <iostream>
+
+class Base {
+public:
+    void publicBaseFunction() const {
+        std::cout << "This public function comes from Base.\n";
+    }
+
+protected:
+    void protectedBaseFunction() const {
+        std::cout << "Derived can also use Base's protected function.\n";
+    }
+
+private:
+    void privateBaseFunction() const {
+        std::cout << "Only Base can call this private function.\n";
+    }
+};
+
+class Derived : public Base {
+public:
+    void derivedFunction() const {
+        std::cout << "This function belongs to Derived.\n";
+        publicBaseFunction();
+        protectedBaseFunction();
+    }
+};
+
+int main() {
+    Derived object;
+
+    object.publicBaseFunction();
+    object.derivedFunction();
+
+    return 0;
+}
